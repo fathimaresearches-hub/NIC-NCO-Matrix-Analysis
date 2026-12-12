@@ -169,7 +169,7 @@ st.html("""
         font-weight: 700;
         margin-bottom: 12px;
     ">
-        #CLASSIFICATION ANALYTICS
+        #INDUSTRIAL & OCCUPATIONAL CLASSIFICATION
     </div>
 
     <h1 style="
@@ -399,8 +399,8 @@ overview_tab, stage1_tab, stage2_tab, heatmap_tab = st.tabs([
 with overview_tab:
 
     section_title(
-        "Project Overview",
-        "Summary of NIC 2008 and NCO 2004 classification analysis."
+        "Overview",
+        "Summary of analysis of usual principal activity particulars of household members based on EU-2011 dataset"
     )
 
     col1, col2, col3, col4 = st.columns(4)
@@ -467,12 +467,12 @@ with overview_tab:
         use_container_width=True
     )
 
-    st.markdown("""
-    **Analytical framework**
+    #st.markdown("""
+    #**Analytical framework**
 
-    - Stage 1: Data cleaning and first-digit frequency analysis.
-    - Stage 2: NIC–NCO cross-classification matrix.
-    - Stage 3: Frequency and percentage heatmaps.
+    #- Stage 1: Data cleaning and first-digit frequency analysis.
+    #- Stage 2: NIC–NCO cross-classification matrix.
+    #- Stage 3: Frequency and percentage heatmaps.
     """)
 
 
