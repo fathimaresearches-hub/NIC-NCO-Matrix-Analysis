@@ -602,6 +602,7 @@ with stage1_tab:
 
 
 
+
 # ==================================================
 # STAGE 2: MATRIX
 # ==================================================
@@ -613,34 +614,40 @@ with stage2_tab:
         "A 10 × 10 matrix showing the relationship between "
         "NIC and NCO first-digit categories."
     )
+
     st.info(
-    "NIC Sections ↓ (Rows)     |     "
-    "NCO Divisions → (Columns)"
-)
+        "NIC Sections ↓ (Rows)     |     "
+        "NCO Divisions → (Columns)"
+    )
 
     matrix_choice = st.radio(
         "Select matrix:",
         ["Frequency", "Percentage"],
-        horizontal=True
+        horizontal=True,
+        key="matrix_choice"
     )
 
-    
+    # ----------------------------------------------
+    # DISPLAY MATRIX ONLY IN STAGE 2 TAB
+    # ----------------------------------------------
 
+    if matrix_choice == "Frequency":
 
-if matrix_choice == "Frequency":
+        st.subheader("NIC–NCO Frequency Matrix")
 
-    st.dataframe(
-        matrix_counts,
-        use_container_width=True
-    )
+        st.dataframe(
+            matrix_counts,
+            use_container_width=True
+        )
 
-else:
+    else:
 
-    st.dataframe(
-        matrix_percent.style.format("{:.2f}%"),
-        use_container_width=True
-    )
+        st.subheader("NIC–NCO Percentage Matrix")
 
+        st.dataframe(
+            matrix_percent.style.format("{:.2f}%"),
+            use_container_width=True
+        )
 
 
 # ==================================================
