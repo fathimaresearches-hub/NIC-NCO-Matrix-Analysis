@@ -350,10 +350,10 @@ try:
     )
     
     # Matrix display labels
-    matrix_counts.index.name = "NIC_Section"
+    matrix_counts.index.name = "Matrix NIC_NCO"
     matrix_counts.columns.name = "Matrix NIC_NCO / NCO_Division"
     
-    matrix_percent.index.name = "NIC_Section"
+    matrix_percent.index.name = "Matrix NIC_NCO"
     matrix_percent.columns.name = "Matrix NIC_NCO / NCO_Division"
 
 
