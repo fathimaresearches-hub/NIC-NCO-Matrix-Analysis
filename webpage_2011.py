@@ -347,10 +347,10 @@ try:
     ).T
 
     # Correct matrix labels
-    matrix_counts.index.name = "NCO_Division"
+    matrix_counts.index.name = "Matrix_NIC-NCO"
     matrix_counts.columns.name = "NIC_Section"
 
-    matrix_percent.index.name = "NCO_Division"
+    matrix_percent.index.name = "Matrix_NIC-NCO"
     matrix_percent.columns.name = "NIC_Section"
 
 
