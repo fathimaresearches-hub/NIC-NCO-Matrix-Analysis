@@ -169,7 +169,7 @@ st.html("""
         font-weight: 700;
         margin-bottom: 12px;
     ">
-        #INDUSTRIAL & OCCUPATIONAL CLASSIFICATION
+        INDUSTRIAL & OCCUPATIONAL CLASSIFICATION
     </div>
 
     <h1 style="
@@ -470,7 +470,7 @@ with overview_tab:
     #st.markdown("""
     #**Analytical framework**
 
-    #- Stage 1: Data cleaning and first-digit frequency analysis.
+    #- Stage 1: Data cleaning and Section (level 1) frequency analysis.
     #- Stage 2: NIC–NCO cross-classification matrix.
     #- Stage 3: Frequency and percentage heatmaps.
     #""")
@@ -484,7 +484,7 @@ with stage1_tab:
 
     section_title(
         "Stage 1 – NIC and NCO Data Analysis",
-        "Data quality, missing values and first-digit distributions."
+        "Data quality, missing values and NIC's Section(Level-1) distributions."
     )
 
     st.subheader("Missing and Invalid Data")
@@ -494,7 +494,7 @@ with stage1_tab:
         use_container_width=True
     )
 
-    st.subheader("NIC First-digit Distribution")
+    st.subheader("NIC NIC's Section(Level-1) Distribution")
 
     nic_display = nic_frequency.reset_index()
     nic_display.columns = [
@@ -536,7 +536,7 @@ with stage1_tab:
 
     st.divider()
 
-    st.subheader("NCO First-digit Distribution")
+    st.subheader("NCO NIC's Section(Level-1) Distribution")
 
     nco_display = nco_frequency.reset_index()
     nco_display.columns = [
