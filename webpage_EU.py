@@ -169,7 +169,7 @@ st.html("""
         font-weight: 700;
         margin-bottom: 12px;
     ">
-        CLASSIFICATION ANALYTICS
+        #CLASSIFICATION ANALYTICS
     </div>
 
     <h1 style="
