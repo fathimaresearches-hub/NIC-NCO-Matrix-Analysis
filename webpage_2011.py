@@ -347,14 +347,14 @@ try:
         fill_value=0
     ).T
 
-    # Matrix display labels
+        # Correct matrix display labels
 
     matrix_counts.index.name = "NCO_Division"
     matrix_counts.columns.name = "NIC_Section"
 
     matrix_percent.index.name = "NCO_Division"
     matrix_percent.columns.name = "NIC_Section"
-
+    except Exception as e:
 
     st.error(
         f"Unable to load analysis files: {e}"
