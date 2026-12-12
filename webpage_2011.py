@@ -330,18 +330,27 @@ try:
     nic_order = list("0123456789")
     nco_order = list("123456789X")
 
+
+# Keep NIC as columns and NCO as rows
+
     matrix_counts = matrix_counts.reindex(
         index=nic_order,
         columns=nco_order,
         fill_value=0
-    )
+    ).T
 
-    
     matrix_percent = matrix_percent.reindex(
         index=nic_order,
         columns=nco_order,
         fill_value=0
-    )
+    ).T
+
+# Matrix display labels
+matrix_counts.index.name = "NCO_Division"
+matrix_counts.columns.name = "NIC_Section"
+
+matrix_percent.index.name = "NCO_Division"
+matrix_percent.columns.name = "NIC_Section"
 
     # Display labels for matrix dimensions
     matrix_counts.index.name = "NIC_Section"
@@ -681,10 +690,10 @@ with heatmap_tab:
         )(z)
 
     fig = go.Figure(
-        data=go.Heatmap(
-            z=z,
-            x=nco_order,
-            y=nic_order,
+    data=go.Heatmap(
+        z=z,
+        x=nic_order,
+        y=nco_order,
             text=text_values,
             texttemplate="%{text}",
             colorscale=colors,
@@ -692,8 +701,8 @@ with heatmap_tab:
                 "title": colorbar_title
             },
             hovertemplate=(
-                "NIC_Section: %{y}<br>"
-                "NCO_Division: %{x}<br>"
+                "NIC_Section: %{x}<br>"
+                "NCO_Division: %{y}<br>"
                 "Value: %{z}<extra></extra>"
             )
         )
@@ -703,8 +712,8 @@ with heatmap_tab:
         title=title,
         template="plotly_white",
         height=700,
-        xaxis_title="NCO_Division",
-        yaxis_title="NIC_Section",
+        xaxis_title="NIC_Section",
+        yaxis_title="NCO_Division",
         yaxis={
             "autorange": "reversed"
         }
