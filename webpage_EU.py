@@ -484,7 +484,7 @@ with stage1_tab:
 
     section_title(
         "Stage 1 – NIC and NCO Data Analysis",
-        "Data quality, missing values and NIC's Section(Level-1) distributions."
+        "Data quality, missing values, NIC's section and NCO's division distributions."
     )
 
     st.subheader("Missing and Invalid Data")
@@ -494,7 +494,7 @@ with stage1_tab:
         use_container_width=True
     )
 
-    st.subheader("NIC NIC's Section(Level-1) Distribution")
+    st.subheader("NIC's Section Distribution (Level-1)")
 
     nic_display = nic_frequency.reset_index()
     nic_display.columns = [
@@ -536,7 +536,7 @@ with stage1_tab:
 
     st.divider()
 
-    st.subheader("NCO NIC's Section(Level-1) Distribution")
+    st.subheader("NCO's Division Distribution (Level-1)")
 
     nco_display = nco_frequency.reset_index()
     nco_display.columns = [
