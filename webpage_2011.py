@@ -625,7 +625,21 @@ with stage2_tab:
     )
 
     
-
+# Matrix orientation explanation
+st.markdown("""
+<div style="
+    background-color: #17365D;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    font-size: 15px;
+    font-weight: 600;
+">
+    #↔ Columns: NIC Sections &nbsp;&nbsp; | &nbsp;&nbsp;
+    #↕ Rows: NCO Divisions
+</div>
+""", unsafe_allow_html=True)
 
 if matrix_choice == "Frequency":
 
