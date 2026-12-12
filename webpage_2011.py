@@ -334,24 +334,27 @@ try:
     nco_order = list("123456789X")
 
     # NIC as columns and NCO as rows
+    
+# NIC as rows and NCO as columns
+
     matrix_counts = matrix_counts.reindex(
         index=nic_order,
         columns=nco_order,
         fill_value=0
-    ).T
-
+    )
+    
     matrix_percent = matrix_percent.reindex(
         index=nic_order,
         columns=nco_order,
         fill_value=0
-    ).T
-
-    # Correct matrix labels
-    matrix_counts.index.name = "Matrix_NIC-NCO"
-    matrix_counts.columns.name = "NIC_Section"
-
-    matrix_percent.index.name = "Matrix_NIC-NCO"
-    matrix_percent.columns.name = "NIC_Section"
+    )
+    
+    # Matrix display labels
+    matrix_counts.index.name = "NIC_Section"
+    matrix_counts.columns.name = "Matrix NIC_NCO / NCO_Division"
+    
+    matrix_percent.index.name = "NIC_Section"
+    matrix_percent.columns.name = "Matrix NIC_NCO / NCO_Division"
 
 
 except Exception as e:
@@ -610,10 +613,9 @@ with stage2_tab:
         "A 10 × 10 matrix showing the relationship between "
         "NIC and NCO first-digit categories."
     )
-    st.caption(
-    "Rows: NIC Divisions| " 
-    "Columns: NCO Sections"
-    
+    st.info(
+    "NIC Sections ↓ (Rows)     |     "
+    "NCO Divisions → (Columns)"
 )
 
     matrix_choice = st.radio(
@@ -700,11 +702,12 @@ with heatmap_tab:
             lambda x: f"{x:.1f}%"
         )(z)
 
+    
     fig = go.Figure(
-    data=go.Heatmap(
-        z=z,
-        x=nic_order,
-        y=nco_order,
+        data=go.Heatmap(
+            z=z,
+            x=nco_order,
+            y=nic_order,
             text=text_values,
             texttemplate="%{text}",
             colorscale=colors,
@@ -712,19 +715,20 @@ with heatmap_tab:
                 "title": colorbar_title
             },
             hovertemplate=(
-                "NIC_Section: %{x}<br>"
-                "NCO_Division: %{y}<br>"
+                "NIC_Section: %{y}<br>"
+                "NCO_Division: %{x}<br>"
                 "Value: %{z}<extra></extra>"
             )
         )
     )
 
+
     fig.update_layout(
         title=title,
         template="plotly_white",
         height=700,
-        xaxis_title="NIC_Section",
-        yaxis_title="NCO_Division",
+        xaxis_title="NCO_Division",
+        yaxis_title="NIC_Section",
         yaxis={
             "autorange": "reversed"
         }
