@@ -140,7 +140,11 @@ h1, h2, h3 {
 # INSTITUTIONAL HEADER
 # --------------------------------------------------
 
-st.markdown("""
+# --------------------------------------------------
+# INSTITUTIONAL HEADER
+# --------------------------------------------------
+
+st.html("""
 <div style="
     background: linear-gradient(120deg,#102B46,#315B82);
     padding: 35px;
@@ -149,45 +153,35 @@ st.markdown("""
     box-shadow: 0 5px 18px rgba(16,43,70,0.13);
 ">
 
-    <div style="
-        color:#C5D5E5;
-        font-size:12px;
-        letter-spacing:2px;
-        font-weight:600;
-    ">
-        CLASSIFICATION ANALYTICS
-    </div>
+<div style="
+    color:#C5D5E5;
+    font-size:12px;
+    letter-spacing:2px;
+    font-weight:600;
+">
+    CLASSIFICATION ANALYTICS
+</div>
 
-    <h1 style="
-        color:#FFFFFF !important;
-        font-size:34px;
-        margin-top:12px;
-        margin-bottom:8px;
-    ">
-        NIC–NCO Matrix Analysis
-    </h1>
+<h1 style="
+    color:#FFFFFF;
+    font-size:34px;
+    margin-top:12px;
+    margin-bottom:8px;
+">
+    NIC–NCO Matrix Analysis
+</h1>
 
-    <p style="
-        color:#DCE6F1;
-        font-size:16px;
-        margin:0;
-    ">
-        Interactive Industrial and Occupational
-        Classification Analysis Portal
-    </p>
+<p style="
+    color:#DCE6F1;
+    font-size:16px;
+    margin:0;
+">
+    Interactive Industrial and Occupational
+    Classification Analysis Portal
+</p>
 
 </div>
-""", unsafe_allow_html=True)
-
-st.markdown(
-    "Explore NIC 2008 and NCO 2004 classification "
-    "through data quality analysis, frequency distributions, "
-    "cross-classification matrices and interactive heatmaps."
-)
-
-st.divider()
-
-   
+""")
 
 # --------------------------------------------------
 # INSTITUTIONAL SIDEBAR
