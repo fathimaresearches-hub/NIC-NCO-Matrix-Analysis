@@ -636,8 +636,8 @@ st.markdown("""
     font-size: 15px;
     font-weight: 600;
 ">
-    ↔ Columns: NIC Sections &nbsp;&nbsp; | &nbsp;&nbsp;
-    ↕ Rows: NCO Divisions
+    #↔ Columns: NIC Sections &nbsp;&nbsp; | &nbsp;&nbsp;
+    #↕ Rows: NCO Divisions
 </div>
 """, unsafe_allow_html=True)
 
