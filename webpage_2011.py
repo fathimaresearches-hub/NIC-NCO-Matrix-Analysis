@@ -626,8 +626,6 @@ with stage2_tab:
 
     
 
-</div>
-""", unsafe_allow_html=True)
 
 if matrix_choice == "Frequency":
 
