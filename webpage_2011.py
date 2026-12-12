@@ -517,6 +517,10 @@ with stage1_tab:
     "Frequency",
     "Percentage"
 ]
+    # Remove X from NIC display only
+nic_display = nic_display[
+    nic_display["NIC_Section"].astype(str).str.strip().str.upper() != "X"
+].copy()
 
     col1, col2 = st.columns(2)
 
@@ -559,6 +563,10 @@ with stage1_tab:
     "Frequency",
     "Percentage"
 ]
+# Remove 0 from NCO display only
+nco_display = nco_display[
+    nco_display["NCO_Division"].astype(str).str.strip() != "0"
+].copy()
 
     col1, col2 = st.columns(2)
 
