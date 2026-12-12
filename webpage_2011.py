@@ -327,11 +327,13 @@ try:
 
     # Preserve original category order
 
+     
+    # Preserve original category order
+
     nic_order = list("0123456789")
     nco_order = list("123456789X")
 
-
-# Keep NIC as columns and NCO as rows
+    # NIC as columns and NCO as rows
 
     matrix_counts = matrix_counts.reindex(
         index=nic_order,
@@ -345,21 +347,14 @@ try:
         fill_value=0
     ).T
 
-# Matrix display labels
-matrix_counts.index.name = "NCO_Division"
-matrix_counts.columns.name = "NIC_Section"
+    # Matrix display labels
 
-matrix_percent.index.name = "NCO_Division"
-matrix_percent.columns.name = "NIC_Section"
+    matrix_counts.index.name = "NCO_Division"
+    matrix_counts.columns.name = "NIC_Section"
 
-    # Display labels for matrix dimensions
-    matrix_counts.index.name = "NIC_Section"
-    matrix_counts.columns.name = "NCO_Division"
+    matrix_percent.index.name = "NCO_Division"
+    matrix_percent.columns.name = "NIC_Section"
 
-    matrix_percent.index.name = "NIC_Section"
-    matrix_percent.columns.name = "NCO_Division"
-
-except Exception as e:
 
     st.error(
         f"Unable to load analysis files: {e}"
