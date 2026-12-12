@@ -202,7 +202,7 @@ st.html("""
 # DATA LOADING FUNCTIONS
 # --------------------------------------------------
 
-@st.cache_data
+@st.cache_data(show_spinner="Loading, did you know - Estimates place India’s green job potential at over 44 lakh jobs by 2030 across clean energy and green hydrogen targets, and 35 million green jobs by 2047")
 def load_excel_data(file_bytes):
 
     excel = pd.ExcelFile(BytesIO(file_bytes))
@@ -700,7 +700,7 @@ with heatmap_tab:
         mime="text/html"
     )
 
-
+/*
 # ==================================================
 # DOWNLOADS
 # ==================================================
@@ -796,7 +796,7 @@ with downloads_tab:
         "the visualisation as an interactive HTML file there."
     )
 
-
+*/
     
 st.divider()
 
