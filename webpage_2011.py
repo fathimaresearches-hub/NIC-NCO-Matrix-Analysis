@@ -610,6 +610,10 @@ with stage2_tab:
         "A 10 × 10 matrix showing the relationship between "
         "NIC and NCO first-digit categories."
     )
+    st.caption(
+    "Columns (horizontal): NIC Sections | "
+    "Rows (vertical): NCO Divisions"
+)
 
     matrix_choice = st.radio(
         "Select matrix:",
