@@ -190,7 +190,7 @@ st.html("""
         line-height: 1.6;
     ">
         Interactive Industrial and Occupational
-        Classification Analysis Portal
+        Classification Analysis Portal - Usual principal activity particulars of household members based on EU-2011
     </p>
 
 </div>
@@ -344,11 +344,11 @@ try:
     )
 
     # Display labels for matrix dimensions
-    matrix_counts.index.name = "NIC_pokemon"
-    matrix_counts.columns.name = "NCO_play"
+    matrix_counts.index.name = "NIC_Section"
+    matrix_counts.columns.name = "NCO_Division"
 
-    matrix_percent.index.name = "NIC_pokemon"
-    matrix_percent.columns.name = "NCO_play"
+    matrix_percent.index.name = "NIC_Section"
+    matrix_percent.columns.name = "NCO_Division"
 
 except Exception as e:
 
@@ -513,7 +513,7 @@ with stage1_tab:
 
     nic_display = nic_frequency.reset_index()
     nic_display.columns = [
-    "NIC_pokemon",
+    "NIC_Section",
     "Frequency",
     "Percentage"
 ]
@@ -532,7 +532,7 @@ with stage1_tab:
 
         fig = px.bar(
             nic_display,
-            x="NIC_pokemon",
+            x="NIC_Section",
             y="Frequency",
             color="Frequency",
             color_continuous_scale="Blues",
@@ -555,7 +555,7 @@ with stage1_tab:
 
     nco_display = nco_frequency.reset_index()
     nco_display.columns = [
-    "NCO_play",
+    "NCO_Division",
     "Frequency",
     "Percentage"
 ]
@@ -574,7 +574,7 @@ with stage1_tab:
 
         fig = px.bar(
             nco_display,
-            x="NCO_play",
+            x="NCO_Division",
             y="Frequency",
             color="Frequency",
             color_continuous_scale="Oranges",
@@ -682,8 +682,8 @@ with heatmap_tab:
                 "title": colorbar_title
             },
             hovertemplate=(
-                "NIC_pokemon: %{y}<br>"
-                "NCO_play: %{x}<br>"
+                "NIC_Section: %{y}<br>"
+                "NCO_Division: %{x}<br>"
                 "Value: %{z}<extra></extra>"
             )
         )
@@ -693,8 +693,8 @@ with heatmap_tab:
         title=title,
         template="plotly_white",
         height=700,
-        xaxis_title="NCO_play",
-        yaxis_title="NIC_pokemon",
+        xaxis_title="NCO_Division",
+        yaxis_title="NIC_Section",
         yaxis={
             "autorange": "reversed"
         }
