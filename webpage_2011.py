@@ -617,19 +617,37 @@ with stage2_tab:
         horizontal=True
     )
 
-    if matrix_choice == "Frequency":
+    
+# Matrix orientation explanation
+st.markdown("""
+<div style="
+    background-color: #17365D;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    font-size: 15px;
+    font-weight: 600;
+">
+    ↔ Columns: NIC Sections &nbsp;&nbsp; | &nbsp;&nbsp;
+    ↕ Rows: NCO Divisions
+</div>
+""", unsafe_allow_html=True)
 
-        st.dataframe(
-            matrix_counts,
-            use_container_width=True
-        )
+if matrix_choice == "Frequency":
 
-    else:
+    st.dataframe(
+        matrix_counts,
+        use_container_width=True
+    )
 
-        st.dataframe(
-            matrix_percent.style.format("{:.2f}%"),
-            use_container_width=True
-        )
+else:
+
+    st.dataframe(
+        matrix_percent.style.format("{:.2f}%"),
+        use_container_width=True
+    )
+
 
 
 # ==================================================
