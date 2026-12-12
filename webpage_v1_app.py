@@ -5,6 +5,7 @@ import numpy as np
 import plotly.express as px
 import plotly.graph_objects as go
 from io import BytesIO
+from pathlib import Path
 
 # --------------------------------------------------
 # PAGE CONFIGURATION
@@ -61,86 +62,67 @@ h1, h2, h3 {
 
 
 # --------------------------------------------------
+
+# --------------------------------------------------
 # HEADER
 # --------------------------------------------------
 
-st.markdown("""
-<div style="
-    background: linear-gradient(110deg, #17365D, #315B82);
-    padding: 28px 30px;
-    border-radius: 12px;
-    color: white;
-    margin-bottom: 20px;
-">
-
-    <div style="display:flex;align-items:center;gap:15px;">
-
-        <div style="
-            font-size:42px;
-            color:white;
+st.markdown(
+    """
+    <div style="
+        background: linear-gradient(110deg, #17365D, #315B82);
+        padding: 28px 30px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+    ">
+        <h1 style="
+            color: white;
+            margin: 0;
+            font-size: 30px;
         ">
-            ▦
-        </div>
+            NIC–NCO Matrix Analysis
+        </h1>
 
-        <div>
-            <h1 style="
-                color:white;
-                margin:0;
-                font-size:30px;
-            ">
-                NIC–NCO Matrix Analysis
-            </h1>
-
-            <p style="
-                color:#DCE6F1;
-                margin:7px 0 0 0;
-                font-size:16px;
-            ">
-                Interactive Data Analysis Portal
-            </p>
-        </div>
-
+        <p style="
+            color: #DCE6F1;
+            margin: 7px 0 0 0;
+            font-size: 16px;
+        ">
+            Interactive Data Analysis Portal
+        </p>
     </div>
+    """,
+    unsafe_allow_html=True
+)
 
-</div>
-""", unsafe_allow_html=True)
-
-st.markdown("""
-Explore NIC 2008 and NCO 2004 classification
-through data quality analysis, frequency distributions,
-cross-classification matrices and interactive heatmaps.
-""")
+st.markdown(
+    "Explore NIC 2008 and NCO 2004 classification "
+    "through data quality analysis, frequency distributions, "
+    "cross-classification matrices and interactive heatmaps."
+)
 
 st.divider()
 
 
+
 # --------------------------------------------------
-# SIDEBAR: UPLOAD ANALYSIS OUTPUTS
+# SIDEBAR: PROJECT INFORMATION
 # --------------------------------------------------
 
-st.sidebar.title("Project Data")
+st.sidebar.title("NIC–NCO Analysis")
 
 st.sidebar.markdown(
-    "Upload the Excel outputs generated from your Google Colab notebook."
-)
-
-stage1_file = st.sidebar.file_uploader(
-    "Stage 1 – NIC/NCO Analysis",
-    type=["xlsx"],
-    key="stage1"
-)
-
-stage2_file = st.sidebar.file_uploader(
-    "Stage 2 – NIC/NCO Matrix",
-    type=["xlsx"],
-    key="stage2"
+    "Explore the NIC 2008 and NCO 2004 "
+    "classification analysis."
 )
 
 st.sidebar.divider()
 
+st.sidebar.success("Analysis data loaded successfully")
+
 st.sidebar.caption(
-    "This website uses the aggregated analysis outputs. "
-    "The original survey dataset is not required."
+    "The website automatically loads the "
+    "pre-prepared analysis outputs."
 )
 
 # --------------------------------------------------
@@ -190,82 +172,75 @@ def section_title(title, description):
 
 
 # --------------------------------------------------
-# CHECK FILE UPLOADS
+# LOAD ANALYSIS FILES AUTOMATICALLY
 # --------------------------------------------------
 
-if stage1_file is None or stage2_file is None:
+STAGE1_PATH = Path(
+    "data/Stage_1_NIC_NCO_Analysis_EU2011_B51.xlsx"
+)
 
-    st.info(
-        "Please upload both Excel analysis files "
-        "using the sidebar to open the dashboard."
-    )
-
-    st.markdown("### Expected files")
-
-    st.markdown("""
-    1. `Stage_1_NIC_NCO_Analysis.xlsx`
-    2. `Stage_2_NIC_NCO_Matrix.xlsx`
-
-    You can download both files from your existing
-    Google Colab notebook.
-    """)
-
-    st.stop()
-
-
-# --------------------------------------------------
-# LOAD DATA
-# --------------------------------------------------
+STAGE2_PATH = Path(
+    "data/Stage_2_NIC_NCO_Analysis_EU2011_B51.xlsx"
+)
 
 try:
 
-    stage1 = load_excel_data(
-        stage1_file.getvalue()
-    )
+    if not STAGE1_PATH.exists():
+        raise FileNotFoundError(
+            f"Stage 1 file not found: {STAGE1_PATH}"
+        )
 
-    stage2 = load_excel_data(
-        stage2_file.getvalue()
-    )
+    if not STAGE2_PATH.exists():
+        raise FileNotFoundError(
+            f"Stage 2 file not found: {STAGE2_PATH}"
+        )
 
-    required_stage1 = [
-        "Missing_Data",
-        "NIC_Frequency",
-        "NCO_Frequency"
-    ]
+    # Keep the original files available for downloads
+    stage1_bytes = STAGE1_PATH.read_bytes()
+    stage2_bytes = STAGE2_PATH.read_bytes()
 
-    required_stage2 = [
-        "10x10_Frequency",
-        "10x10_Percentage"
-    ]
+    stage1 = load_excel_data(stage1_bytes)
+    stage2 = load_excel_data(stage2_bytes)
 
-    for sheet in required_stage1:
+    def get_sheet(data, expected):
 
-        if sheet not in stage1:
-            raise ValueError(
-                f"Missing Stage 1 sheet: {sheet}"
+        for name, sheet_data in data.items():
+
+            cleaned_name = (
+                name.strip()
+                .rstrip(".")
+                .strip()
+                .replace(" ", "_")
+                .casefold()
             )
 
-    for sheet in required_stage2:
+            if cleaned_name == expected.casefold():
+                return sheet_data
 
-        if sheet not in stage2:
-            raise ValueError(
-                f"Missing Stage 2 sheet: {sheet}"
-            )
+        raise ValueError(
+            f"Missing worksheet: {expected}. "
+            f"Available sheets: {list(data.keys())}"
+        )
 
-    summary = stage1["Missing_Data"]
+    summary = get_sheet(stage1, "Missing_Data")
 
-    nic_frequency = stage1["NIC_Frequency"]
-    nco_frequency = stage1["NCO_Frequency"]
+    nic_frequency = get_sheet(
+        stage1, "NIC_Frequency"
+    )
+
+    nco_frequency = get_sheet(
+        stage1, "NCO_Frequency"
+    )
 
     matrix_counts = clean_matrix(
-        stage2["10x10_Frequency"]
+        get_sheet(stage2, "10x10_Frequency")
     )
 
     matrix_percent = clean_matrix(
-        stage2["10x10_Percentage"]
+        get_sheet(stage2, "10x10_Percentage")
     )
 
-    # Preserve the required classification order
+    # Preserve original category order
 
     nic_order = list("0123456789")
     nco_order = list("123456789X")
@@ -284,7 +259,9 @@ try:
 
 except Exception as e:
 
-    st.error(f"Unable to load the analysis files: {e}")
+    st.error(
+        f"Unable to load analysis files: {e}"
+    )
 
     st.stop()
 
@@ -658,7 +635,7 @@ with downloads_tab:
 
     st.download_button(
         label="Download Stage 1 Excel Analysis",
-        data=stage1_file.getvalue(),
+        data=stage1_bytes,
         file_name="NIC_NCO_Stage_1_Analysis.xlsx",
         mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
     )
