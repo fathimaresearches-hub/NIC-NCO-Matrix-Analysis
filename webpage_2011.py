@@ -268,6 +268,7 @@ STAGE2_PATH = (
 )
 
 
+
 try:
 
     if not STAGE1_PATH.exists():
@@ -280,13 +281,14 @@ try:
             f"Stage 2 file not found: {STAGE2_PATH}"
         )
 
-    # Keep the original files available for downloads
+    # Read Excel files
     stage1_bytes = STAGE1_PATH.read_bytes()
     stage2_bytes = STAGE2_PATH.read_bytes()
 
     stage1 = load_excel_data(stage1_bytes)
     stage2 = load_excel_data(stage2_bytes)
 
+    # Find worksheets
     def get_sheet(data, expected):
 
         for name, sheet_data in data.items():
@@ -307,6 +309,7 @@ try:
             f"Available sheets: {list(data.keys())}"
         )
 
+    # Stage 1 data
     summary = get_sheet(stage1, "Missing_Data")
 
     nic_frequency = get_sheet(
@@ -317,6 +320,7 @@ try:
         stage1, "NCO_Frequency"
     )
 
+    # Stage 2 data
     matrix_counts = clean_matrix(
         get_sheet(stage2, "10x10_Frequency")
     )
@@ -325,16 +329,11 @@ try:
         get_sheet(stage2, "10x10_Percentage")
     )
 
-    # Preserve original category order
-
-     
-    # Preserve original category order
-
+    # Category order
     nic_order = list("0123456789")
     nco_order = list("123456789X")
 
     # NIC as columns and NCO as rows
-
     matrix_counts = matrix_counts.reindex(
         index=nic_order,
         columns=nco_order,
@@ -347,14 +346,15 @@ try:
         fill_value=0
     ).T
 
-        # Correct matrix display labels
-
+    # Correct matrix labels
     matrix_counts.index.name = "NCO_Division"
     matrix_counts.columns.name = "NIC_Section"
 
     matrix_percent.index.name = "NCO_Division"
     matrix_percent.columns.name = "NIC_Section"
-    except Exception as e:
+
+
+except Exception as e:
 
     st.error(
         f"Unable to load analysis files: {e}"
@@ -362,14 +362,7 @@ try:
 
     st.stop()
 
-
-    st.error(
-        f"Unable to load analysis files: {e}"
-    )
-
-    st.stop()
-
-
+   
 # --------------------------------------------------
 # EXTRACT SUMMARY VALUES
 # --------------------------------------------------
