@@ -611,8 +611,9 @@ with stage2_tab:
         "NIC and NCO first-digit categories."
     )
     st.caption(
-    "Columns (horizontal): NIC Sections | "
-    "Rows (vertical): NCO Divisions"
+    "Rows: NIC Divisions" 
+    "Columns: NCO Sections | "
+    #"Rows (vertical): NCO Divisions"
 )
 
     matrix_choice = st.radio(
