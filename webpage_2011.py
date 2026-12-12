@@ -336,19 +336,28 @@ try:
         fill_value=0
     )
 
+    
     matrix_percent = matrix_percent.reindex(
         index=nic_order,
         columns=nco_order,
         fill_value=0
     )
-# Display labels for matrix dimensions
-matrix_counts.index.name = "NIC_pokemon"
-matrix_counts.columns.name = "NCO_play"
 
-matrix_percent.index.name = "NIC_pokemon"
-matrix_percent.columns.name = "NCO_play"
+    # Display labels for matrix dimensions
+    matrix_counts.index.name = "NIC_pokemon"
+    matrix_counts.columns.name = "NCO_play"
+
+    matrix_percent.index.name = "NIC_pokemon"
+    matrix_percent.columns.name = "NCO_play"
 
 except Exception as e:
+
+    st.error(
+        f"Unable to load analysis files: {e}"
+    )
+
+    st.stop()
+
 
     st.error(
         f"Unable to load analysis files: {e}"
