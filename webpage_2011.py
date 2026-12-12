@@ -509,23 +509,25 @@ with stage1_tab:
         use_container_width=True
     )
 
+    
     st.subheader("NIC's Section Distribution (Level-1)")
 
     nic_display = nic_frequency.reset_index()
+
     nic_display.columns = [
-    "NIC_Section",
-    "Frequency",
-    "Percentage"
-]
+        "NIC_Section",
+        "Frequency",
+        "Percentage"
+    ]
+
     # Remove X from NIC display only
-nic_display = nic_display[
-    nic_display["NIC_Section"].astype(str).str.strip().str.upper() != "X"
-].copy()
+    nic_display = nic_display[
+        nic_display["NIC_Section"].astype(str).str.strip().str.upper() != "X"
+    ].copy()
 
     col1, col2 = st.columns(2)
 
     with col1:
-
         st.dataframe(
             nic_display,
             use_container_width=True,
@@ -533,7 +535,6 @@ nic_display = nic_display[
         )
 
     with col2:
-
         fig = px.bar(
             nic_display,
             x="NIC_Section",
@@ -553,25 +554,26 @@ nic_display = nic_display[
             use_container_width=True
         )
 
-    st.divider()
 
+    
     st.subheader("NCO's Division Distribution (Level-1)")
 
     nco_display = nco_frequency.reset_index()
+
     nco_display.columns = [
-    "NCO_Division",
-    "Frequency",
-    "Percentage"
-]
-# Remove 0 from NCO display only
-nco_display = nco_display[
-    nco_display["NCO_Division"].astype(str).str.strip() != "0"
-].copy()
+        "NCO_Division",
+        "Frequency",
+        "Percentage"
+    ]
+
+    # Remove 0 from NCO display only
+    nco_display = nco_display[
+        nco_display["NCO_Division"].astype(str).str.strip() != "0"
+    ].copy()
 
     col1, col2 = st.columns(2)
 
     with col1:
-
         st.dataframe(
             nco_display,
             use_container_width=True,
@@ -579,7 +581,6 @@ nco_display = nco_display[
         )
 
     with col2:
-
         fig = px.bar(
             nco_display,
             x="NCO_Division",
@@ -598,6 +599,7 @@ nco_display = nco_display[
             fig,
             use_container_width=True
         )
+
 
 
 # ==================================================
