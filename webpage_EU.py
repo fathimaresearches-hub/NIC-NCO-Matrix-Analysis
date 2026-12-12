@@ -148,54 +148,54 @@ h1, h2, h3 {
 """, unsafe_allow_html=True)
 
 
-# --------------------------------------------------
 
 # --------------------------------------------------
-# HEADER
-# --------------------------------------------------
-
-# --------------------------------------------------
-# INSTITUTIONAL HEADER
+# INSTITUTIONAL HEADER - HIGH CONTRAST
 # --------------------------------------------------
 
 st.html("""
 <div style="
-    background: linear-gradient(120deg,#102B46,#315B82);
-    padding: 35px;
+    background: linear-gradient(120deg, #102B46, #244B70);
+    padding: 38px 40px;
     border-radius: 14px;
     margin-bottom: 24px;
-    box-shadow: 0 5px 18px rgba(16,43,70,0.13);
+    box-shadow: 0 5px 18px rgba(16,43,70,0.15);
 ">
 
-<div style="
-    color:#C5D5E5;
-    font-size:12px;
-    letter-spacing:2px;
-    font-weight:600;
-">
-    CLASSIFICATION ANALYTICS
-</div>
+    <div style="
+        color: #FFFFFF !important;
+        font-size: 14px;
+        letter-spacing: 2.5px;
+        font-weight: 700;
+        margin-bottom: 12px;
+    ">
+        CLASSIFICATION ANALYTICS
+    </div>
 
-<h1 style="
-    color:#FFFFFF;
-    font-size:34px;
-    margin-top:12px;
-    margin-bottom:8px;
-">
-    NIC–NCO Matrix Analysis
-</h1>
+    <h1 style="
+        color: #FFFFFF !important;
+        font-size: 38px;
+        font-weight: 750;
+        margin: 0 0 12px 0;
+        line-height: 1.25;
+    ">
+        NIC–NCO Matrix Analysis
+    </h1>
 
-<p style="
-    color:#DCE6F1;
-    font-size:16px;
-    margin:0;
-">
-    Interactive Industrial and Occupational
-    Classification Analysis Portal
-</p>
+    <p style="
+        color: #EAF2FA !important;
+        font-size: 17px;
+        font-weight: 400;
+        margin: 0;
+        line-height: 1.6;
+    ">
+        Interactive Industrial and Occupational
+        Classification Analysis Portal
+    </p>
 
 </div>
 """)
+
 
 
 # --------------------------------------------------
