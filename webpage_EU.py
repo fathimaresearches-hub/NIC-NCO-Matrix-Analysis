@@ -375,7 +375,7 @@ matrix_total = int(matrix_counts.values.sum())
 # INSTITUTIONAL WEBSITE NAVIGATION
 # --------------------------------------------------
 
-overview_tab, stage1_tab, stage2_tab, heatmap_tab, downloads_tab = st.tabs([
+overview_tab, stage1_tab, stage2_tab, heatmap_tab = st.tabs([
 
     ":material/dashboard: Overview",
 
@@ -385,7 +385,7 @@ overview_tab, stage1_tab, stage2_tab, heatmap_tab, downloads_tab = st.tabs([
 
     ":material/heatmap: Interactive Heatmaps",
 
-    ":material/download: Downloads"
+    #":material/download: Downloads"
 
 ])
 
